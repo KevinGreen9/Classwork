@@ -1,6 +1,8 @@
 import {instance} from "../../../common/instance";
-import {Todolist, TodolistAttributes} from "./todolistsApi.types.ts";
+import { TodolistAttributes} from "./todolistsApi.types.ts";
 import {ApiResource, BaseResponse} from "../../../common/types";
+import {Todolist} from "./todolistsApi.types.ts";
+
 
 const toTodolist = ({ id, attributes }: ApiResource<TodolistAttributes>): Todolist => ({
     id,

@@ -1,16 +1,23 @@
 import {ApiResource, BaseResponse} from "../../../common/types";
 import {TaskPriority, TaskStatus} from "../../../common/enums";
+import {z} from "zod/v4";
 
-export type TaskAttributes = {
-    title: string
-    status: TaskStatus
-    priority: TaskPriority
-    startDate: string | null
-    deadline: string | null
-    order: number
-    addedAt: string
-    updatedAt: string
-}
+export const domainTaskSchema = z.object({
+    id: z.string(),
+    todolistId: z.string(),
+    title:  z.string(),
+    status: z.enum(TaskStatus),
+    priority: z.enum(TaskPriority),
+    startDate: z.iso.datetime().nullable(),
+    deadline: z.iso.datetime().nullable(),
+    order:  z.int(),
+    addedAt:  z.iso.datetime(),
+    updatedAt: z.iso.datetime(),
+})
+
+
+export type TaskAttributes =  Omit<DomainTask, 'id' | 'todolistId'>
+// export type UpdateTaskModel =  Pick<DomainTask, 'id' | 'todolistId'>
 
 export type UpdateTaskModel = {
     title?: string
@@ -21,6 +28,6 @@ export type UpdateTaskModel = {
     deadline?: string | null
 }
 
-export type DomainTask = { id: string; todolistId: string } & TaskAttributes
+export type DomainTask = z.infer<typeof domainTaskSchema>
 
 export type GetTasksResponse = BaseResponse<ApiResource<TaskAttributes>[]>

@@ -1,6 +1,6 @@
 import {createAppSlice} from "../../../common/utils";
 import {tasksApi} from "../api/tasksApi.ts";
-import {DomainTask, UpdateTaskModel} from "../api/tasksApi.types.ts";
+import {DomainTask, domainTaskSchema, UpdateTaskModel} from "../api/tasksApi.types.ts";
 import {setAppStatusAC} from "../../../App/appSlice.ts";
 import {handleServerError} from "../../../common/utils/handleServerError.ts";
 
@@ -17,6 +17,7 @@ export const tasksSlice = createAppSlice({
                 try {
                     dispatch(setAppStatusAC({status: 'loading'}))
                     const tasks = await tasksApi.getTasks(todolistId)
+                    domainTaskSchema.array().parse(tasks)
                     dispatch(setAppStatusAC({status: 'succeeded'}))
                     return {todolistId, tasks}
                 } catch (error) {
@@ -36,6 +37,7 @@ export const tasksSlice = createAppSlice({
                 try {
                     dispatch(setAppStatusAC({status: 'loading'}))
                     const task = await tasksApi.createTask(payload)
+                    domainTaskSchema.parse(task)
                     dispatch(setAppStatusAC({status: 'succeeded'}))
                     return {task}
                 } catch (error) {
@@ -78,6 +80,7 @@ export const tasksSlice = createAppSlice({
                 try {
                     dispatch(setAppStatusAC({status: 'loading'}))
                     const task = await tasksApi.updateTask({todolistId, taskId, model: domainModel})
+                    domainTaskSchema.parse(task)
                     dispatch(setAppStatusAC({status: 'succeeded'}))
                     return {task}
                 } catch (error) {

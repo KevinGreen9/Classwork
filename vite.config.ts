@@ -8,7 +8,7 @@ const dirname = typeof __dirname !== 'undefined' ? __dirname : path.dirname(file
 
 export default defineConfig({
   plugins: [react()],
-  base: '/sprint01-classwork/',
+  base: '/',
   resolve: {
     alias: {
       '@/': `${path.resolve(dirname, 'src')}/`,

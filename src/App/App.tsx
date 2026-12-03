@@ -1,11 +1,11 @@
 import "./App.css"
 import CssBaseline from "@mui/material/CssBaseline"
-import { ThemeProvider } from "@mui/material/styles"
+import {ThemeProvider} from "@mui/material/styles"
 import {selectThemeMode} from "./appSlice.ts";
 import {useAppSelector} from "../common/hooks";
 import {getTheme} from "../common/theme";
 import {ErrorSnackbar, Header} from "../common/components";
-import {Main} from "./Main.tsx";
+import {Routing} from "../common/routing";
 
 
 export const App = () => {
@@ -17,7 +17,7 @@ export const App = () => {
             <div className={"app"}>
                 <CssBaseline />
                 <Header />
-                <Main />
+                <Routing/>
                 <ErrorSnackbar/>
             </div>
         </ThemeProvider>
