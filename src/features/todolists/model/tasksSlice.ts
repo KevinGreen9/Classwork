@@ -3,6 +3,7 @@ import {tasksApi} from "../api/tasksApi.ts";
 import {DomainTask, domainTaskSchema, UpdateTaskModel} from "../api/tasksApi.types.ts";
 import {setAppStatusAC} from "../../../App/appSlice.ts";
 import {handleServerError} from "../../../common/utils/handleServerError.ts";
+import {clearDataAC} from "../../../common/actions/common.action.ts";
 
 
 export const tasksSlice = createAppSlice({
@@ -27,13 +28,13 @@ export const tasksSlice = createAppSlice({
             },
             {
                 fulfilled: (state, action) => {
-                  state[action.payload.todolistId]= action.payload.tasks
+                    state[action.payload.todolistId] = action.payload.tasks
                 }
             }
         ),
 
         createTaskTC: create.asyncThunk(
-            async (payload: {todolistId: string, title: string}, {dispatch, rejectWithValue}) => {
+            async (payload: { todolistId: string, title: string }, {dispatch, rejectWithValue}) => {
                 try {
                     dispatch(setAppStatusAC({status: 'loading'}))
                     const task = await tasksApi.createTask(payload)
@@ -52,10 +53,10 @@ export const tasksSlice = createAppSlice({
             }
         ),
         deleteTaskTC: create.asyncThunk(
-            async (payload: {todolistId: string; taskId: string}, {dispatch, rejectWithValue}) => {
+            async (payload: { todolistId: string; taskId: string }, {dispatch, rejectWithValue}) => {
                 try {
                     dispatch(setAppStatusAC({status: 'loading'}))
-                     await tasksApi.deleteTask(payload)
+                    await tasksApi.deleteTask(payload)
                     dispatch(setAppStatusAC({status: 'succeeded'}))
                     return payload
                 } catch (error) {
@@ -75,8 +76,11 @@ export const tasksSlice = createAppSlice({
         ),
 
         updateTaskTC: create.asyncThunk(
-            async (payload: {todolistId: string; taskId: string; domainModel: Partial<UpdateTaskModel>  }, {dispatch, rejectWithValue}) => {
-                const { todolistId, taskId, domainModel }= payload
+            async (payload: { todolistId: string; taskId: string; domainModel: Partial<UpdateTaskModel> }, {
+                dispatch,
+                rejectWithValue
+            }) => {
+                const {todolistId, taskId, domainModel} = payload
                 try {
                     dispatch(setAppStatusAC({status: 'loading'}))
                     const task = await tasksApi.updateTask({todolistId, taskId, model: domainModel})
@@ -98,15 +102,22 @@ export const tasksSlice = createAppSlice({
                 }
             }
         ),
-
     }),
+    extraReducers: builder => {
+        builder
+            .addCase(clearDataAC, (_state, action) => {
+                return action.payload.tasks
+            })
+    }
 
 })
 
-export const { fetchTasksTC,
+export const {
+    fetchTasksTC,
     deleteTaskTC,
     createTaskTC,
-    updateTaskTC} = tasksSlice.actions
+    updateTaskTC,
+} = tasksSlice.actions
 export const {selectTasks} = tasksSlice.selectors
 export const tasksReducer = tasksSlice.reducer
 

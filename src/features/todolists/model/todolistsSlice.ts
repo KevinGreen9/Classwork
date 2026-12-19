@@ -1,9 +1,10 @@
 import {todolistsApi} from "../api/todolistsApi.ts";
 import {createAppSlice} from "../../../common/utils";
 import {RequestStatus} from "../../../common/types";
-import { setAppStatusAC} from "../../../App/appSlice.ts";
+import {setAppStatusAC} from "../../../App/appSlice.ts";
 import {handleServerError} from "../../../common/utils/handleServerError.ts";
 import {domainTodolistSchema, Todolist} from "../api/todolistsApi.types.ts";
+import {clearDataAC} from "../../../common/actions/common.action.ts";
 
 
 export const todolistsSlice = createAppSlice({
@@ -107,16 +108,23 @@ export const todolistsSlice = createAppSlice({
             if (todolist) {
                 todolist.entityStatus = action.payload.entityStatus
             }
-        })
+        }),
     }),
-})
+    extraReducers: builder => {
+        builder
+            .addCase(clearDataAC, (_state, action) => {
+                return action.payload.todolists
+            })
+    }
+    })
 
 export const {changeTodolistFilterAC,
     changeTodolistStatusAC,
     fetchTodolistsTC,
     changeTodolistTitleTC,
     createTodolistTC,
-    deleteTodolistTC} = todolistsSlice.actions
+    deleteTodolistTC,
+    } = todolistsSlice.actions
 export const {selectTodolists} = todolistsSlice.selectors
 export const todolistsReducer = todolistsSlice.reducer
 

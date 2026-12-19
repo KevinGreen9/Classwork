@@ -6,14 +6,15 @@ import Switch from "@mui/material/Switch"
 import Toolbar from "@mui/material/Toolbar"
 import {containerSx} from "../../styles";
 import {useAppDispatch, useAppSelector} from "../../hooks";
-import { NavButton } from "../NavButton/NavButton"
+import {NavButton} from "../NavButton/NavButton"
 import {changeThemeModeAC, selectStatus, selectThemeMode} from "../../../App/appSlice.ts";
 import {getTheme} from "../../theme";
 import LinearProgress from "@mui/material/LinearProgress";
-import {logoutTC, selectIsLoggedIn} from "../../../features/auth/model/authSlice.ts";
+import {logoutTC, selectIsLoggedIn, userLogin} from "../../../features/auth/model/authSlice.ts";
 
 export const Header = () => {
     const isLoggedIn = useAppSelector(selectIsLoggedIn);
+    const login = useAppSelector(userLogin);
     const themeMode = useAppSelector(selectThemeMode)
     const status = useAppSelector(selectStatus)
 
@@ -36,7 +37,12 @@ export const Header = () => {
                         <MenuIcon />
                     </IconButton>
                     <div>
-                        {isLoggedIn && <NavButton onClick={logout}>Sign out</NavButton>}
+                        {isLoggedIn &&(
+                            <>
+                                <span>{login}</span>
+                                <NavButton onClick={logout}>Sign out</NavButton>
+                            </>
+                        ) }
                         <NavButton background={theme.palette.primary.dark}>Faq</NavButton>
                         <Switch color={"default"} onChange={changeMode} />
                     </div>
