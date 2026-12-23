@@ -1,20 +1,17 @@
-import {useAppDispatch, useAppSelector} from "../common/hooks";
-import {createTodolistTC} from "../features/todolists/model/todolistsSlice.ts";
+import {useAppSelector} from "../common/hooks";
 import {AddItemForm} from "../common/components";
 import {Todolists} from "../features/todolists/ui/Todolists/Todolists.tsx";
 import {Container, Grid} from "@mui/material";
 import {Path} from "../common/routing";
-import {selectIsLoggedIn} from "../features/auth/model/authSlice.ts";
 import {Navigate} from 'react-router'
+import {useAddTodolistMutation} from "../features/todolists/api/todolistsApi.ts";
+import {selectIsLoggedIn} from "./appSlice.ts";
 
 
 export const Main = () => {
-    const dispatch = useAppDispatch()
-    const isLoggedIn = useAppSelector(selectIsLoggedIn)
+    const [addTodolist] = useAddTodolistMutation()
 
-    const createTodolist = (title: string) => {
-        dispatch(createTodolistTC(title))
-    }
+    const isLoggedIn = useAppSelector(selectIsLoggedIn)
 
     if(!isLoggedIn) {
         return <Navigate to={Path.Login}/>
@@ -23,7 +20,7 @@ export const Main = () => {
     return (
         <Container maxWidth={"lg"}>
             <Grid container sx={{ mb: "30px" }}>
-                <AddItemForm addItem={createTodolist} />
+                <AddItemForm addItem={addTodolist} />
             </Grid>
             <Grid container spacing={4}>
                 <Todolists />

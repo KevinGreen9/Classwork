@@ -1,10 +1,10 @@
-import {todolistsApi} from "../api/todolistsApi.ts";
+import {_todolistsApi} from "../api/todolistsApi.ts";
 import {createAppSlice} from "../../../common/utils";
 import {RequestStatus} from "../../../common/types";
 import {setAppStatusAC} from "../../../App/appSlice.ts";
 import {handleServerError} from "../../../common/utils/handleServerError.ts";
 import {domainTodolistSchema, Todolist} from "../api/todolistsApi.types.ts";
-import {clearDataAC} from "../../../common/actions/common.action.ts";
+import {clearDataAC} from "../../../common/actions";
 
 
 export const todolistsSlice = createAppSlice({
@@ -18,7 +18,7 @@ export const todolistsSlice = createAppSlice({
             async (_, {dispatch, rejectWithValue}) => {
                 try {
                     dispatch(setAppStatusAC({status: 'loading'}))
-                    const todolists = await todolistsApi.getTodolists()
+                    const todolists = await _todolistsApi.getTodolists()
                     domainTodolistSchema.array().parse(todolists)
                     dispatch(setAppStatusAC({status: 'succeeded'}))
                     return {todolists}
@@ -37,7 +37,7 @@ export const todolistsSlice = createAppSlice({
             async ( payload: { id: string, title: string }, {dispatch, rejectWithValue}) => {
                 try {
                     dispatch(setAppStatusAC({status: 'loading'}))
-                    const todolist = await todolistsApi.changeTodolist(payload)
+                    const todolist = await _todolistsApi.changeTodolist(payload)
                     domainTodolistSchema.array().parse(todolist)
                     dispatch(setAppStatusAC({status: 'succeeded'}))
                     return {todolist}
@@ -59,7 +59,7 @@ export const todolistsSlice = createAppSlice({
             async (title: string, {dispatch, rejectWithValue}) => {
                 try {
                     dispatch(setAppStatusAC({status: 'loading'}))
-                    const todolist = await todolistsApi.createTodolist(title)
+                    const todolist = await _todolistsApi.createTodolist(title)
                     domainTodolistSchema.parse(todolist)
                     dispatch(setAppStatusAC({status: 'succeeded'}))
                     return {todolist}
@@ -79,7 +79,7 @@ export const todolistsSlice = createAppSlice({
                 try {
                     dispatch(setAppStatusAC({status: 'loading'}))
                     dispatch(changeTodolistStatusAC({id, entityStatus: 'loading'}))
-                await todolistsApi.deleteTodolist(id)
+                await _todolistsApi.deleteTodolist(id)
                     domainTodolistSchema.parse(id)
                     dispatch(setAppStatusAC({status: 'succeeded'}))
                     return {id}

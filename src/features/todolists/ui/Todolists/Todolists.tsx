@@ -1,21 +1,14 @@
-import { TodolistItem } from "./TodolistItem/TodolistItem"
+import {TodolistItem} from "./TodolistItem/TodolistItem"
 import Paper from "@mui/material/Paper"
-import { useEffect } from "react"
 import {Grid} from "@mui/material";
-import {useAppDispatch, useAppSelector} from "../../../../common/hooks";
-import {fetchTodolistsTC, selectTodolists} from "../../model/todolistsSlice.ts";
+import {useGetTodolistsQuery} from "../../api/todolistsApi.ts";
 
 export const Todolists = () => {
-    const todolists = useAppSelector(selectTodolists)
-    const dispatch = useAppDispatch()
-
-    useEffect(() => {
-        dispatch(fetchTodolistsTC())
-    }, [])
+   const {data: todolists} = useGetTodolistsQuery()
 
     return (
         <>
-            {todolists.map((todolist) => (
+            {todolists?.map((todolist) => (
                 <Grid key={todolist.id}>
                     <Paper sx={{ p: "0 20px 20px 20px" }}>
                         <TodolistItem todolist={todolist} />

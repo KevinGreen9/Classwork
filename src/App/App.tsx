@@ -1,7 +1,7 @@
 import "./App.module.css"
 import CssBaseline from "@mui/material/CssBaseline"
 import {ThemeProvider} from "@mui/material/styles"
-import {selectThemeMode} from "./appSlice.ts";
+import {selectThemeMode, setIsLoggedInAC} from "./appSlice.ts";
 import {useAppDispatch, useAppSelector} from "../common/hooks";
 import {getTheme} from "../common/theme";
 import {ErrorSnackbar, Header} from "../common/components";
@@ -9,7 +9,7 @@ import {Routing} from "../common/routing";
 import {useEffect, useState} from "react";
 import CircularProgress from "@mui/material/CircularProgress"
 import styles from "./App.module.css"
-import {initializeAppTC} from "../features/auth/model/authSlice.ts";
+import {useMeQuery} from "../features/auth/api/authApi.ts";
 
 
 export const App = () => {
@@ -18,11 +18,15 @@ export const App = () => {
     const dispatch = useAppDispatch()
     const theme = getTheme(themeMode)
 
+    const {data, isLoading} = useMeQuery()
+
     useEffect(() => {
-        dispatch(initializeAppTC()).finally(() => {
-            setIsInitialized(true)
-        })
-    }, [])
+        if (isLoading) return
+        if (data) {
+            dispatch(setIsLoggedInAC({ isLoggedIn: true }))
+        }
+        setIsInitialized(true)
+    }, [isLoading])
 
     if (!isInitialized) {
         return (

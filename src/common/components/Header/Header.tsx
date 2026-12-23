@@ -7,10 +7,18 @@ import Toolbar from "@mui/material/Toolbar"
 import {containerSx} from "../../styles";
 import {useAppDispatch, useAppSelector} from "../../hooks";
 import {NavButton} from "../NavButton/NavButton"
-import {changeThemeModeAC, selectStatus, selectThemeMode} from "../../../App/appSlice.ts";
+import {
+    changeThemeModeAC,
+    selectIsLoggedIn,
+    selectStatus,
+    selectThemeMode,
+    setIsLoggedInAC, userLogin
+} from "../../../App/appSlice.ts";
 import {getTheme} from "../../theme";
 import LinearProgress from "@mui/material/LinearProgress";
-import {logoutTC, selectIsLoggedIn, userLogin} from "../../../features/auth/model/authSlice.ts";
+import {useLogoutMutation} from "../../../features/auth/api/authApi.ts";
+import {AUTH_TOKEN, REFRESH_TOKEN} from "../../constants";
+import {clearDataAC} from "../../actions";
 
 export const Header = () => {
     const isLoggedIn = useAppSelector(selectIsLoggedIn);
@@ -20,13 +28,23 @@ export const Header = () => {
 
     const dispatch = useAppDispatch()
 
+    const [logout] = useLogoutMutation()
+
     const theme = getTheme(themeMode)
 
     const changeMode = () => {
         dispatch(changeThemeModeAC({ themeMode: themeMode === "light" ? "dark" : "light" }))
     }
-    const logout = () => {
-        dispatch(logoutTC())
+    const logoutHandler = () => {
+        logout().then((res) => {
+            if(!res.error) {
+                localStorage.removeItem(AUTH_TOKEN)
+                localStorage.removeItem(REFRESH_TOKEN)
+                dispatch(setIsLoggedInAC({ isLoggedIn: false }))
+                dispatch(clearDataAC({tasks: {}, todolists: []}))
+
+            }
+        })
     }
 
     return (
@@ -40,7 +58,7 @@ export const Header = () => {
                         {isLoggedIn &&(
                             <>
                                 <span>{login}</span>
-                                <NavButton onClick={logout}>Sign out</NavButton>
+                                <NavButton onClick={logoutHandler}>Sign out</NavButton>
                             </>
                         ) }
                         <NavButton background={theme.palette.primary.dark}>Faq</NavButton>
