@@ -12,7 +12,7 @@ import {
     selectIsLoggedIn,
     selectStatus,
     selectThemeMode,
-    setIsLoggedInAC, userLogin
+    setIsLoggedInAC, setIsLoginAC, userLogin
 } from "../../../App/appSlice.ts";
 import {getTheme} from "../../theme";
 import LinearProgress from "@mui/material/LinearProgress";
@@ -41,6 +41,7 @@ export const Header = () => {
                 localStorage.removeItem(AUTH_TOKEN)
                 localStorage.removeItem(REFRESH_TOKEN)
                 dispatch(setIsLoggedInAC({ isLoggedIn: false }))
+                dispatch(setIsLoginAC({ login: '' }))
                 dispatch(clearDataAC({tasks: {}, todolists: []}))
 
             }

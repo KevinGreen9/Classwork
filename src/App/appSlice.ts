@@ -29,11 +29,10 @@ export const appSlice = createSlice({
             setAppErrorAC: create.reducer<{ error:  string | null }>((state, action) => {
                 state.error = action.payload.error
             }),
-            setIsLoggedInAC: create.reducer<{ isLoggedIn:  boolean, login: string }>((state, action) => {
+            setIsLoggedInAC: create.reducer<{ isLoggedIn:  boolean}>((state, action) => {
                 state.isLoggedIn = action.payload.isLoggedIn
-                state.login = action.payload.login
             }),
-            setIsLoginAC: create.reducer<{ login: string }>((state, action) => {
+            setIsLoginAC: create.reducer<{ login: string  | null}>((state, action) => {
                 state.login = action.payload.login
             })
         }

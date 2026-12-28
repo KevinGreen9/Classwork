@@ -1,5 +1,5 @@
 import {createAppSlice} from "../../../common/utils";
-import {tasksApi} from "../api/tasksApi.ts";
+import {_tasksApi} from "../api/tasksApi.ts";
 import {DomainTask, domainTaskSchema, UpdateTaskModel} from "../api/tasksApi.types.ts";
 import {setAppStatusAC} from "../../../App/appSlice.ts";
 import {handleServerError} from "../../../common/utils/handleServerError.ts";
@@ -17,7 +17,7 @@ export const tasksSlice = createAppSlice({
             async (todolistId: string, {dispatch, rejectWithValue}) => {
                 try {
                     dispatch(setAppStatusAC({status: 'loading'}))
-                    const tasks = await tasksApi.getTasks(todolistId)
+                    const tasks = await _tasksApi.getTasks(todolistId)
                     domainTaskSchema.array().parse(tasks)
                     dispatch(setAppStatusAC({status: 'succeeded'}))
                     return {todolistId, tasks}
@@ -37,7 +37,7 @@ export const tasksSlice = createAppSlice({
             async (payload: { todolistId: string, title: string }, {dispatch, rejectWithValue}) => {
                 try {
                     dispatch(setAppStatusAC({status: 'loading'}))
-                    const task = await tasksApi.createTask(payload)
+                    const task = await _tasksApi.createTask(payload)
                     domainTaskSchema.parse(task)
                     dispatch(setAppStatusAC({status: 'succeeded'}))
                     return {task}
@@ -56,7 +56,7 @@ export const tasksSlice = createAppSlice({
             async (payload: { todolistId: string; taskId: string }, {dispatch, rejectWithValue}) => {
                 try {
                     dispatch(setAppStatusAC({status: 'loading'}))
-                    await tasksApi.deleteTask(payload)
+                    await _tasksApi.deleteTask(payload)
                     dispatch(setAppStatusAC({status: 'succeeded'}))
                     return payload
                 } catch (error) {
@@ -83,7 +83,7 @@ export const tasksSlice = createAppSlice({
                 const {todolistId, taskId, domainModel} = payload
                 try {
                     dispatch(setAppStatusAC({status: 'loading'}))
-                    const task = await tasksApi.updateTask({todolistId, taskId, model: domainModel})
+                    const task = await _tasksApi.updateTask({todolistId, taskId, model: domainModel})
                     domainTaskSchema.parse(task)
                     dispatch(setAppStatusAC({status: 'succeeded'}))
                     return {task}

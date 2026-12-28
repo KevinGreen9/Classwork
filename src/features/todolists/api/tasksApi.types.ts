@@ -28,6 +28,15 @@ export type UpdateTaskModel = {
     deadline?: string | null
 }
 
-export type DomainTask = z.infer<typeof domainTaskSchema>
+export type TasksData = {
+    items: DomainTask[]
+    totalCount: number
+}
 
-export type GetTasksResponse = BaseResponse<ApiResource<TaskAttributes>[]>
+export type GetTasksResponse = BaseResponse<ApiResource<TaskAttributes>[]> & {
+    meta: {
+        totalCount: number
+    }
+}
+
+export type DomainTask = z.infer<typeof domainTaskSchema>
